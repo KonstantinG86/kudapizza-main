@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* для отладки */
+    /* border: 1px solid red; */
+}
+
+/* Корневой элемент с переменными */
+:root {
+    --color: #191919;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--color)
+}
+
+.info {
+    margin-block: 60px;
+}
+
+.info h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.info h5 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.info p {
+    font-size: 16px;
+    margin-bottom: 1em;
+}
+
+.container {
+    width: calc(100% - 30px * 2);
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.info__link {
+    color: #FF7010;
+    background: none;
+    border: none;
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.info__text {
+    max-height: 310px;
+    overflow: hidden;
+    position: relative;
+    transition: max-height 1s
+}
+
+.info__text--active {
+    max-height: 1000px;
+}
+
+.info__text::after {
+    width: 100%;
+    height: 310px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    transition: height 1s, opacity 1s;
+}
+
+.info__text--active::after {
+    opacity: 0;
+    height: 1000px;
+}
+
+
+
+/* Catalog */
+.catalog {
+    margin-block: 60px;
+}
+
+.catalog__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.catalog__title {
+    font-family: 'Inter', sans-serif;
+    font-size: 40x;
+    font-weight: 600;
+}
+
+.catalog__filter {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #F0F0F0;
+    border-radius: 6px;
+    padding: 9px 16px;
+    color: var(--color);
+    cursor: pointer;
+    transition-duration: .3s;
+    transition-property: background-color, color;
+}
+
+.catalog__filter svg {
+    width: 20px;
+    height: 20px;
+    fill: #FF7010;
+    transition: fill .3s;
+}
+
+.catalog__filter:hover {
+    color: white;
+    background-color: #FF7010;
+    
+}
+
+.catalog__filter:hover svg {
+    fill: white;
+}
+
+.catalog__filter:active {
+    background-color: #FF7010;
+    color: black;
+}
+
+.catalog__filter:active svg {
+    fill: black;
+}
+
+
+
+
+/* popup-filter */
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.popup-filter {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    /* размытие заднего фона */
+    backdrop-filter: blur(10px) brightness(0.5);
+    display: none;
+    justify-content: flex-end;
+    align-items: stretch;
+    /* для анимации появления */
+    display: none;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+/* для анимации появления */
+.popup-filter--show {
+    display: flex;
+}
+
+.popup-filter--active {
+    opacity: 1;
+}
+
+.popup-filter__body {
+    position: fixed;
+    width: 520px;
+    height: 100%;
+    background-color: white;
+    overflow: auto;
+}
+
+.popup-filter__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    margin-top: 12px;
+    padding: 0 20px;
+}
+
+.popup-filter h2 {
+    font-size: 32px;
+    font-weight: 600;
+    font-family: SF Pro, sans-serif;
+}
+
+.popup-filter h3 {
+    padding: 0 20px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: Inter, sans-serif;
+    color: #A5A5A5;
+}
+
+.popup-filter__all  {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.popup-filter__button-close {
+    width: 24px;
+    height: 24px;
+    fill: #A5A5A5;
+    cursor: pointer;
+    background-color: white;
+    border: none;
+}
+
+.popup-filter__button-close:hover {
+    fill: #FF7010;
+}
+
+.popup-filter__button-close:active {
+    fill: black;
+}   
+
+.popup-filter__button {
+    background-color: white;
+    border: 1px solid #F0F0F0;
+    border-radius: 6px;
+    padding: 11px 16px;
+    color: var(--color);
+    cursor: pointer;
+    margin: 4px;
+    transition-duration: .3s;
+    transition-property: background-color, color;
+}
+
+.popup-filter__button:hover {
+    background-color: #FF7010;
+    color: white;
+}
+
+.popup-filter__button:active {
+    background-color: #FF7010;
+    color: black;
+}
+
+.popup-filter__footer {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    width: 100%;
+    gap: 20px;
+    padding: 12px 20px;
+    border-top: 1px solid #F0F0F0;
+    margin-top: 28px;
+}
+
+.popup-filter__footer-button {
+    font-family: SF Pro, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    width: 50%;
+    background-color: white;
+    border: 1px solid #FF7010;
+    border-radius: 6px;
+    padding: 11px 16px;
+    color: #FF7010;
+    cursor: pointer;
+    margin: 4px;
+    transition-duration: .3s;
+    transition-property: background-color, color;
+}
+
+
+.popup-filter__footer-button:hover {
+    background-color: #FF7010;
+    color: white;
+}
+
+
+.popup-filter__footer-button:active {
+    background-color: #FF7010;
+    color: black;
+}
