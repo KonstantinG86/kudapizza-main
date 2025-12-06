@@ -234,7 +234,7 @@ body {
     fill: black;
 }   
 
-.popup-filter__button {
+.popup-filter__all button {
     background-color: white;
     border: 1px solid #F0F0F0;
     border-radius: 6px;
@@ -246,12 +246,12 @@ body {
     transition-property: background-color, color;
 }
 
-.popup-filter__button:hover {
+.popup-filter__all button:hover {
     background-color: #FF7010;
     color: white;
 }
 
-.popup-filter__button:active {
+.popup-filter__all  button:active {
     background-color: #FF7010;
     color: black;
 }
@@ -294,3 +294,4 @@ body {
     background-color: #FF7010;
     color: black;
 }
+
